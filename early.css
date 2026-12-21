@@ -1,0 +1,369 @@
+:root {
+    /*is the same as <html> on index file but has higher specificity. this holds variables that the rest of the page uses*/
+    --blue: #0000ee;
+    --name-col: 110px;
+    --row-height: 28px;
+    /* number of eras in the nav */
+    --rows: 4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    max-width: 1200px;
+    min-height: 100vh;
+    padding: 20px;
+    background: #c0c0c0;
+    color: black;
+    font-family: "Times New Roman", Times, serif;
+}
+
+
+a,
+/* every clickable blue and underlined, visited or not */
+a:visited {
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+/* ----- header ---------- */
+
+header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+/* ----------  nav---------- */
+
+.navwrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.navwrap video {
+    width: 90px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.timeline {
+    flex: 1;
+    max-width: 580px;
+}
+
+.years {
+    display: grid;
+    grid-template-columns: var(--name-col) repeat(8, 1fr);
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.years span:not(:first-child) {
+    position: relative;
+    border-left: 1px solid #808080;
+    padding-bottom: 4px;
+}
+
+/*vertical lines on nav*/
+.years span:not(:first-child)::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 100%;
+    height: calc(var(--row-height) * var(--rows));
+    border-left: 1px solid #808080;
+    pointer-events: none;
+}
+
+.eralink,
+.eralink:visited {
+    display: grid;
+    grid-template-columns: var(--name-col) repeat(8, 1fr);
+    align-items: center;
+    height: var(--row-height);
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.eraname {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-decoration: underline;
+}
+
+.erabar {
+    height: 8px;
+    background: var(--blue);
+}
+
+.earlybar {
+    grid-column: 2 / 6;
+}
+
+.y2kbar {
+    grid-column: 4 / 7;
+}
+
+.minimalbar {
+    grid-column: 6 / 9;
+}
+
+.brutalbar {
+    grid-column: 7 / 10;
+}
+
+/* hover blue row, white text an bar */
+.eralink:hover,
+.eralink.current {
+    background-color: var(--blue);
+}
+
+.eralink:hover .eraname,
+.eralink.current .eraname {
+    color: #fff;
+}
+
+.eralink:hover .erabar,
+.eralink.current .erabar {
+    background: #fff;
+}
+
+/* --------content ----- */
+
+h2 {
+    margin: 0 0 20px;
+    font-size: 40px;
+    text-align: left;
+    text-decoration: underline;
+}
+
+.description {
+    margin: 0 auto 40px;
+    font-size: 17px;
+    line-height: 1.35;
+    text-align: left;
+}
+
+/* --------gallery-------- */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 20px;
+    margin: 0 auto;
+}
+
+.shot {
+    margin: 0;
+    text-align: center;
+}
+
+/* every second column drops a bit. maybe remove. */
+.shot:nth-child(even) {
+    margin-top: 45px;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto 8px;
+    border: 1px solid black;
+}
+
+.shot figcaption {
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+/* ------ image pop-ups -------------- */
+
+.popup {
+    display: none;                 
+    position: fixed;
+    inset: 0;                      /* covers the whole window */
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.popup:target {
+    display: flex;                 /* shows it centered */
+}
+
+.popup-close {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.popup-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: hidden;
+    padding: 30px;
+    background: #c0c0c0;
+    border: 6px outset #fff;
+    text-align: center;
+    font-size: 32px;
+}
+
+.popup-image {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    margin-bottom: 20px;
+}
+
+.popup-image img {
+    display: block;
+    width: min(500px, 90vw);      /* uncaps from image file size*/
+    height: auto;
+    margin: 0 auto;
+    border: 10px solid black;
+    /* image-rendering: pixelated;    enlarges screenshots, maybe remove. */
+}
+
+.popup-info {
+    flex: none;
+}
+
+.popup-content a {
+    margin: 0 16px;
+}
+
+.popup-content p a {
+    margin: 0;
+}
+
+.popup-content p {
+    margin: 0 0 16px;
+    font-weight: bold;
+}
+
+/* --------------- mobile ------------ */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 14px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    header {
+        margin-bottom: 10px;
+    }
+
+    
+    .navwrap {
+        margin-bottom: 20px;
+    }
+
+    .navwrap video {
+        display: none;
+    }
+
+    .timeline {
+        max-width: none;
+    }
+
+   
+    .years {
+        display: none;
+    }
+
+    .eralink,
+    .eralink:visited {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: auto;
+        margin-bottom: 12px;
+        padding: 16px 14px;
+        background: #c0c0c0;
+        box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #808080, 0 0 0 1px #000;
+    }
+
+    .eraname {
+        height: auto;
+        font-size: 18px;
+    }
+
+    /*hides bars */
+    .eralink::before,
+    .erabar {
+        display: none;
+    }
+
+    /*years */
+    .eralink::after {
+        font-size: 15px;
+        font-weight: bold;
+        color: #000;
+    }
+
+    .eralink:has(.earlybar)::after   { content: "1990 – 2000"; }
+    .eralink:has(.y2kbar)::after     { content: "2000 – 2010"; }
+    .eralink:has(.minimalbar)::after { content: "2010 – 2020"; }
+    .eralink:has(.brutalbar)::after  { content: "2020 – 2025+"; }
+
+    .eralink:hover::after,
+    .eralink.current::after {
+        color: #fff;
+    }
+
+    
+    .eralink:active {
+        box-shadow: inset 2px 2px 0 #808080, inset -2px -2px 0 #fff, 0 0 0 1px #000;
+    }
+
+    /* changes page content*/
+    h2 {
+        font-size: 26px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 12px;
+    }
+
+    .shot:nth-child(even) {
+        margin-top: 30px;
+    }
+
+    .shot figcaption {
+        font-size: 13px;
+    }
+}

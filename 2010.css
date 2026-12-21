@@ -1,0 +1,388 @@
+:root {
+    --text: #222;
+    --muted: #777;
+    --line: #e5e5e5;
+    --accent: #0a66ff;           /* the one accent color */
+    --name-col: 110px;
+    --row-height: 26px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0 40px 80px;
+    background: #fff;
+    color: var(--text);
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* --------headerpp------------------------------------------------------------*/
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 0;
+}
+
+.logo {
+    flex: none;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+}
+
+/* -------------------------------------------- nav ---------- */
+
+.timeline {
+    flex: 1;
+    max-width: 520px;
+}
+
+.years,
+.eralink {
+    display: grid;
+    grid-template-columns: var(--name-col) repeat(8, 1fr);
+}
+
+.years {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+/* each label is centered on its grid line, so bars start and end exactly on a year */
+.years span:not(:first-child) {
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+.eralink {
+    align-items: center;
+    height: var(--row-height);
+}
+
+.eraname {
+    grid-column: 1;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.erabar {
+    height: 4px;
+    background: #000;
+    transition: background 0.2s ease;
+}
+
+.earlybar {
+    grid-column: 2 / 5;
+}
+
+.y2kbar {
+    grid-column: 4 / 6;
+}
+
+.minimalbar {
+    grid-column: 6 / 7;
+}
+
+.brutalbar {
+    grid-column: 7 / 9;
+}
+
+.eralink:hover .eraname {
+    color: var(--accent);
+}
+
+.eralink:hover .erabar {
+    background: var(--accent);
+}
+
+.eralink.current .eraname {
+    font-weight: 500;
+}
+
+/* --------------------intro-------------------------- ---------- */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.intro {
+    padding: 70px 0 60px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+}
+
+h1,
+.tagline {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1.3;
+}
+
+.tagline {
+    margin-top: 24px;
+}
+
+/* -------gallery-------------------------------------------------------- ---------- */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 32px;
+    padding-bottom: 70px;
+}
+
+.shot {
+    margin: 0;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;       /* every tile is the same size */
+    object-fit: cover;
+    object-position: top;
+    background: #f4f4f4;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.shot figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* --- characteristics ------------------------------------------------------- */
+
+.characteristics {
+    max-width: 680px;
+    padding-top: 60px;
+    border-top: 1px solid var(--line);
+}
+
+h2 {
+    margin: 0 0 24px;
+    font-size: 30px;
+    font-weight: 300;
+}
+
+.characteristics p {
+    margin: 0 0 22px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #333;
+}
+
+/* ------------------------------------------------------------thumbnails ---------- */
+
+.shot a {
+    display: block;
+}
+
+.shot img {
+    transition: opacity 0.2s ease;
+}
+
+.shot a:hover img {
+    opacity: 0.85;
+}
+
+.shot figcaption a {
+    display: inline;
+}
+
+.shot figcaption a:hover {
+    color: var(--accent);
+}
+
+/* ---------- pop-ups---------------------------------------- */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.popup:target {
+    display: flex;
+}
+
+/* invisible full-screen link behind the contentclick outside to close */
+.popup-close {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.popup-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-width: 90vw;
+    max-height: 90vh;
+    text-align: center;
+}
+
+/* the scrollable part */
+.popup-image {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    margin-bottom: 20px;
+}
+
+.popup-image img {
+    display: block;
+    width: min(1000px, 85vw);
+    height: auto;
+    margin: 0 auto;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* the part that stays visible */
+.popup-info {
+    flex: none;
+    font-size: 14px;
+}
+
+.popup-info .name {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.popup-info a {
+    margin: 0 14px;
+    color: var(--accent);
+}
+
+.popup-info a:hover {
+    text-decoration: underline;
+}
+
+.popup-info .close-link {
+    color: var(--muted);
+}
+
+/* -----mobile---------------------------------------- */
+
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .timeline {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 0 20px 60px;
+    }
+
+    :root {
+        --name-col: 90px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    h1,
+    .tagline {
+        font-size: 28px;
+    }
+}
+
+/* ----phone timeline----------------------------------------- */
+
+
+@media (max-width: 600px) {
+
+  
+    .years {
+        display: none;
+    }
+
+    /* buttons*/
+    .eralink {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: auto;
+        margin-bottom: 8px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        background: #fff;
+        transition: border-color 0.2s ease;
+    }
+
+    .eralink:last-child {
+        margin-bottom: 0;
+    }
+
+    .eraname {
+        font-size: 15px;
+    }
+
+    /* the bars aren't needed */
+    .erabar {
+        display: none;
+    }
+
+    
+    .eralink::after {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .eralink:has(.earlybar)::after   { content: "1990 – 2000"; }
+    .eralink:has(.y2kbar)::after     { content: "2000 – 2010"; }
+    .eralink:has(.minimalbar)::after { content: "2010 – 2020"; }
+    .eralink:has(.brutalbar)::after  { content: "2020 – 2025+"; }
+
+    .eralink:hover {
+        border-color: var(--accent);
+    }
+
+    .eralink:hover::after {
+        color: var(--accent);
+    }
+
+    .eralink.current {
+        border-color: #000;
+    }
+
+    .eralink.current::after {
+        color: var(--text);
+    }
+}

@@ -1,0 +1,496 @@
+:root {
+    --ink: #2b0a3d;
+    --cyan: #00d8ff;
+    --name-col: 120px;
+    --row-height: 24px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: "Exo 2", Arial, sans-serif;
+    background: #ffb03b;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+/* --------------------------------------header ---------- */
+
+.site-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 22px 40px;
+    border-bottom: 5px solid var(--cyan);
+    background: linear-gradient(#e24ff0 0%, #bf2fd0 50%, #9a1db0 51%, #b52ac8 100%);
+    box-shadow: 0 6px 18px rgba(80, 0, 100, 0.35);
+}
+
+/*highlight across the top half */
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 50% 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.05));
+    pointer-events: none;
+}
+
+.site-header > * {
+    position: relative;
+    z-index: 1;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.site-link {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c9f8ff;
+}
+
+.site-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* chrome lettering */
+h1 {
+    margin: 0;
+    font-family: "Orbitron", sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1;
+    background: linear-gradient(#fff 0%, #dfe7f3 40%, #8e9bb3 50%, #e9f0fa 70%, #fff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 #5b1470) drop-shadow(0 0 8px rgba(0, 230, 255, 0.6));
+}
+
+/* ----------------------------------------- nav ---------- */
+
+.timeline {
+    position: relative;
+    flex: 1;
+    max-width: 520px;
+    color: #fff;
+    font-size: 12px;
+}
+
+/* vertical grid lines */
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: var(--name-col);
+    right: 0;
+    top: 18px;
+    bottom: 0;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+    background-size: calc(100% / 8) 100%;
+    pointer-events: none;
+}
+
+.years,
+.eralink {
+    display: grid;
+    grid-template-columns: var(--name-col) repeat(8, 1fr);
+}
+
+.years {
+    height: 18px;
+    line-height: 18px;
+    font-weight: 700;
+}
+
+/* each label is centered on its grid line */
+.years span:not(:first-child) {
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+.eralink {
+    align-items: center;
+    height: var(--row-height);
+    border-radius: 999px;
+    transition: background 0.2s ease;
+}
+
+.eraname {
+    grid-column: 1;
+    padding-left: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.erabar {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(#fff, #7fe6ff 60%, #00b7e0);
+    box-shadow: 0 0 6px rgba(0, 230, 255, 0.8);
+}
+
+.earlybar   { grid-column: 2 / 5; }
+.y2kbar     { grid-column: 4 / 6; }
+.minimalbar { grid-column: 6 / 7; }
+.brutalbar  { grid-column: 7 / 9; }
+
+.eralink:hover,
+.eralink.current {
+    background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(0, 216, 255, 0.45));
+}
+
+.eralink:hover .eraname,
+.eralink.current .eraname {
+    color: var(--ink);
+}
+
+/* ----- ----------------------------page content ---------- */
+
+.page {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 70px;
+}
+
+.intro {
+    margin: 36px 0;
+    padding: 28px;
+    border: 4px solid var(--cyan);
+    border-radius: 20px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0)),
+        url("images/y2k_banner.jpg") center / cover,
+        linear-gradient(120deg, #ffd35a, #ff8a1a 55%, #ff5fa8);
+    box-shadow: 0 8px 24px rgba(120, 40, 0, 0.3);
+}
+
+/* readable text panel over the busy background */
+.intro p {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 26px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+/* --------characteristics panels--------------------------------------- */
+
+.characteristics {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.panel {
+    overflow: hidden;
+    border: 3px solid #fff;
+    border-radius: 28px;
+    box-shadow: 0 8px 20px rgba(100, 40, 0, 0.3);
+}
+
+.panel h2 {
+    margin: 0;
+    padding: 12px 22px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 60, 90, 0.6);
+    background: linear-gradient(#4fe6ff, #00b8e6 50%, #009ccc 51%, #17c3ee);
+}
+
+.panel .body {
+    padding: 18px 22px 6px;
+    background: rgba(255, 255, 255, 0.88);
+}
+
+.panel p {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ---------- gallery -------------------------------------------------------------- */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 34px 28px;
+}
+
+.shot {
+    margin: 0;
+}
+
+.shot > a {
+    display: block;
+    overflow: hidden;
+    border: 4px solid #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(90, 30, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+    background: #fff;
+}
+
+.shot > a:hover,
+.shot > a:focus-visible {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 0 0 3px var(--cyan), 0 0 24px rgba(0, 230, 255, 0.85);
+}
+
+.shot figcaption {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.shot figcaption a {
+    display: inline-block;
+    padding: 6px 18px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(#c24ad6, #8a1fa3);
+    box-shadow: 0 3px 8px rgba(70, 0, 90, 0.4);
+    transition: background 0.2s ease;
+}
+
+.shot figcaption a:hover {
+    color: var(--ink);
+    background: linear-gradient(#5fe9ff, #00b3e0);
+}
+
+/* ---------- pop-ups ------------------------------------------------------- */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    background: rgba(40, 0, 60, 0.78);
+}
+
+.popup:target {
+    display: flex;
+}
+
+
+.popup-close {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.popup-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-width: 90vw;
+    max-height: 90vh;
+    text-align: center;
+}
+
+/* the scrollable part */
+.popup-image {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    border: 5px solid #fff;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+    box-shadow: 0 0 30px rgba(0, 230, 255, 0.6);
+}
+
+.popup-image img {
+    display: block;
+    width: min(1000px, 85vw);
+    height: auto;
+    margin: 0 auto;
+}
+
+/* the part that stays visible */
+.popup-info {
+    flex: none;
+    padding: 14px 22px;
+    border: 5px solid #fff;
+    border-top: 0;
+    border-radius: 0 0 16px 16px;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(#c24ad6, #8a1fa3);
+}
+
+.popup-info .name {
+    margin: 0 0 8px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 18px;
+}
+
+.popup-info a {
+    margin: 0 14px;
+    color: #9ff3ff;
+    text-decoration: underline;
+}
+
+.popup-info a:hover {
+    color: #fff;
+}
+
+/* ------mobile------------------------------- */
+
+@media (max-width: 900px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+    }
+
+    .timeline {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    :root {
+        --name-col: 96px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .intro p {
+        font-size: 17px;
+    }
+}
+
+/* -------timeline------------ \--------- */
+
+
+@media (max-width: 600px) {
+
+    .site-header {
+        gap: 18px;
+    }
+
+    .timeline {
+        font-size: 15px;
+    }
+
+   
+    .timeline::before,
+    .years {
+        display: none;
+    }
+
+    /* erabuttons*/
+    .eralink {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: auto;
+        margin-bottom: 10px;
+        padding: 12px 20px;
+        border: 2px solid #fff;
+        background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.06));
+        box-shadow: 0 3px 8px rgba(70, 0, 90, 0.35);
+    }
+
+    .eralink:last-child {
+        margin-bottom: 0;
+    }
+
+    .eraname {
+        padding-left: 0;
+        font-size: 17px;
+    }
+
+    /* the bars aren't needed */
+    .erabar {
+        display: none;
+    }
+
+    
+    .eralink::after {
+        font-weight: 700;
+        color: #c9f8ff;
+    }
+
+    .eralink:has(.earlybar)::after   { content: "1990 – 2000"; }
+    .eralink:has(.y2kbar)::after     { content: "2000 – 2010"; }
+    .eralink:has(.minimalbar)::after { content: "2010 – 2020"; }
+    .eralink:has(.brutalbar)::after  { content: "2020 – 2025+"; }
+
+    
+    .eralink:hover,
+    .eralink.current {
+        border-color: #fff;
+        box-shadow: 0 0 0 2px var(--cyan), 0 0 16px rgba(0, 230, 255, 0.85);
+    }
+
+    .eralink:hover::after,
+    .eralink.current::after {
+        color: var(--ink);
+    }
+
+   
+    .eralink:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 3px rgba(70, 0, 90, 0.35);
+    }
+}
